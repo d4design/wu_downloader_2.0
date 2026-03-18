@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WU Scraper – Weather Underground data export</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Weather Underground PWS → CSV</h1>
+      <p class="tagline">Export table data from any PWS station by date range.</p>
+    </header>
+
+    <main>
+      <form id="form" class="card">
+        <label>
+          <span>Station ID</span>
+          <input type="text" id="stationId" placeholder="e.g. IGOLDC915" required>
+          <small>From the station URL: wunderground.com/dashboard/pws/<strong>IGOLDC915</strong></small>
+        </label>
+        <label>
+          <span>Start date</span>
+          <input type="date" id="startDate" required>
+        </label>
+        <label>
+          <span>End date</span>
+          <input type="date" id="endDate" required>
+        </label>
+        <label>
+          <span>Units</span>
+          <select id="units">
+            <option value="metric" selected>Metric (°C, km/h, mm)</option>
+            <option value="english">English (°F, mph, in)</option>
+          </select>
+        </label>
+        <label>
+          <span>Time resolution</span>
+          <select id="resolution">
+            <optgroup label="Original">
+              <option value="original">5 min</option>
+            </optgroup>
+            <optgroup label="Downsampled">
+              <option value="15">15 min</option>
+              <option value="30">30 min</option>
+              <option value="60">60 min</option>
+            </optgroup>
+          </select>
+        </label>
+        <div class="actions">
+          <button type="submit" id="submit">Download CSV</button>
+          <span id="status" class="status">
+            <span id="statusText"></span>
+            <span id="statusSpinner" class="status-spinner" aria-hidden="true"></span>
+          </span>
+        </div>
+        <div id="progressWrap" class="progress-wrap" hidden>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+          <div id="progressLabel" class="progress-label">0/0 days</div>
+        </div>
+      </form>
+
+      <section class="card help">
+        <h2>How to use</h2>
+        <ol>
+          <li>Find your station at <a href="https://www.wunderground.com/wundermap" target="_blank" rel="noopener">Weather Underground</a>. The Station ID is shown when you click on a station (e.g. <code>IGOLDC915</code>).</li>
+          <li>Enter Station ID and the start/end dates for the range you want.</li>
+          <li>Click <strong>Download CSV</strong>. The file contains the same 5-minute table data as the "Table" view on the dashboard, with units in the header row only.</li>
+        </ol>
+        <p><strong>Note:</strong> Data is scraped from the website. For long ranges, the request can take a few minutes. Use the command-line tool for automation (see README).</p>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Uses data from Weather Underground. No API key required; data is read from the public dashboard.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

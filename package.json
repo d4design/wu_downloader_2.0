@@ -1,0 +1,17 @@
+{
+  "name": "wu-scraper",
+  "version": "1.0.0",
+  "description": "Scrape Weather Underground PWS 5-minute table data and export to CSV",
+  "main": "scraper.js",
+  "scripts": {
+    "scrape": "node scraper.js",
+    "start": "node server.js",
+    "test": "node scraper.js IGOLDC915 2026-03-10 2026-03-11"
+  },
+  "keywords": ["weather", "wunderground", "scraper", "csv"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^24.15.0"
+  }
+}
