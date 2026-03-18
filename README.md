@@ -93,7 +93,6 @@ There is no built-in station search in this app. You can:
 
 1. **WunderMap** - [wunderground.com/wundermap](https://www.wunderground.com/wundermap) - zoom to your area and click a station; open its dashboard and copy the ID from the URL.
 2. **Search** - Search "weather underground" + your suburb/city; open a PWS link and take the ID from the dashboard URL.
-3. **Dashboard list** - [wunderground.com/dashboard/pws](https://www.wunderground.com/dashboard/pws) to browse stations.
 
 A future enhancement could add a small map or text search that uses WunderMap or WU pages to suggest station IDs.
 
